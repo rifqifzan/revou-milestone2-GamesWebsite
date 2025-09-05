@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clicker Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0b0c10] flex flex-col items-center min-h-screen p-4 sm:p-6">
+    <header class="container mx-auto px-4 py-1">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+        <a href="/index.html" class="text-3xl font-bold text-gray-200"
+          >RevoFun</a
+        >
+        <nav class="mt-0">
+          <ul class="flex items-center space-x-6 md:space-x-8">
+            <li>
+              <a
+                href="/index.html"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >Home</a
+              >
+            </li>
+            <li class="relative">
+              <button
+                id="games-dropdown-btn"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+              >
+                Games
+              </button>
+              <div
+                id="games-dropdown-menu"
+                class="hidden absolute left-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg z-10"
+              >
+                <a
+                  href="/gameUI/numberGuessGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Number Guess Game</a
+                >
+                <a
+                  href="/gameUI/rockPaperScissor.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Rock Paper Scissor</a
+                >
+                <a
+                  href="/gameUI/memoryCardGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Memory Card Game</a
+                >
+                <a
+                  href="/gameUI/fallingObjectGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Avoid Falling Objects</a
+                >
+                <a
+                  href="/gameUI/clickerGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Clicker Game</a
+                >
+              </div>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center w-full">
+      <div
+        class="bg-gray-800 rounded-2xl shadow-2xl p-8 sm:p-12 max-w-lg w-full text-center border border-gray-700"
+      >
+        <h1 class="text-4xl sm:text-5xl font-extrabold mb-6 text-indigo-400">
+          Rapid Clicker
+        </h1>
+
+        <div class="flex justify-around items-center mb-8 gap-4">
+          <div class="bg-gray-700 rounded-lg p-3 w-1/2">
+            <p class="text-xl font-semibold text-gray-400">Score</p>
+            <p id="score" class="text-3xl font-bold text-green-400 mt-1">0</p>
+          </div>
+          <div class="bg-gray-700 rounded-lg p-3 w-1/2">
+            <p class="text-xl font-semibold text-gray-400">Time</p>
+            <p id="timer" class="text-3xl font-bold text-red-400 mt-1">10</p>
+          </div>
+        </div>
+
+        <!-- Main game button container -->
+        <div id="gameControls">
+          <button
+            id="startButton"
+            class="w-full h-48 bg-green-500 hover:bg-green-400 transition-colors active:scale-95 duration-200 text-white font-black text-4xl rounded-3xl shadow-lg border-b-4 border-green-600 focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50"
+          >
+            Start Game
+          </button>
+          <button
+            id="clickButton"
+            class="w-full h-48 bg-indigo-600 hover:bg-indigo-500 transition-all active:scale-95 duration-200 text-white font-black text-4xl rounded-3xl shadow-lg border-b-4 border-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 hidden"
+          >
+            Click Me!
+          </button>
+        </div>
+
+        <!-- Game status message and restart button -->
+        <div id="statusMessage" class="mt-8 hidden">
+          <p
+            id="finalScore"
+            class="text-3xl sm:text-4xl font-extrabold text-white mb-4"
+          ></p>
+          <button
+            id="restartButton"
+            class="bg-green-500 hover:bg-green-400 transition-colors text-white font-bold py-3 px-8 rounded-full shadow-lg border-b-4 border-green-600 active:scale-95"
+          >
+            Play Again
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer
+      class="container mx-auto px-4 py-8 md:py-12 text-center text-gray-500"
+    >
+      <p>&copy; 2025 RevoFun. All rights reserved.</p>
+    </footer>
+    <script src="/gameJS/clickerGame.js"></script>
+    <script src="/main.js"></script>
+  </body>
+</html>

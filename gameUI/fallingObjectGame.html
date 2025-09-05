@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avoid the Falling Objects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-black flex flex-col items-center min-h-screen p-4 sm:p-6">
+    <header class="container mx-auto px-4 py-1">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+        <a href="/index.html" class="text-3xl font-bold text-gray-200"
+          >RevoFun</a
+        >
+
+        <nav class="mt-0">
+          <ul class="flex items-center space-x-6 md:space-x-8">
+            <li>
+              <a
+                href="/index.html"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >Home</a
+              >
+            </li>
+            <li class="relative">
+              <button
+                id="games-dropdown-btn"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+              >
+                Games
+              </button>
+              <div
+                id="games-dropdown-menu"
+                class="hidden absolute left-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg z-10"
+              >
+                <a
+                  href="/gameUI/numberGuessGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Number Guess Game</a
+                >
+                <a
+                  href="/gameUI/rockPaperScissor.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Rock Paper Scissor</a
+                >
+                <a
+                  href="/gameUI/memoryCardGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Memory Card Game</a
+                >
+                <a
+                  href="/gameUI/fallingObjectGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Avoid Falling Objects</a
+                >
+                <a
+                  href="/gameUI/clickerGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Clicker Game</a
+                >
+              </div>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-grow flex items-center justify-center w-full">
+      <div class="flex flex-col items-center">
+        <!-- Game Title -->
+        <h1
+          class="text-4xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500"
+        >
+          Avoid the Falling Objects!
+        </h1>
+
+        <!-- Score Display -->
+        <div class="text-2xl mb-4 font-semibold text-gray-300">
+          Score: <span id="score" class="font-bold text-white">0</span>
+        </div>
+
+        <!-- Canvas for the Game -->
+        <canvas
+          id="gameCanvas"
+          width="500"
+          height="600"
+          class="bg-gray-700 rounded-2xl shadow-2xl"
+        ></canvas>
+
+        <!-- Message Box for instructions and game over -->
+        <div
+          id="messageBox"
+          class="mt-8 p-6 text-center rounded-2xl shadow-xl bg-gray-800 w-full max-w-sm transition-opacity duration-500 ease-in-out"
+        >
+          <h2 id="messageTitle" class="text-3xl font-bold mb-2 text-white">
+            Instructions
+          </h2>
+          <p id="messageText" class="text-lg text-gray-300">
+            Use the Left and Right arrow keys to move. Avoid the falling
+            objects!
+          </p>
+          <button
+            id="startButton"
+            class="mt-6 px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold text-lg rounded-full shadow-lg transition-all transform hover:scale-105"
+          >
+            Start Game
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer
+      class="container mx-auto px-4 py-8 md:py-12 text-center text-gray-500"
+    >
+      <p>&copy; 2025 RevoFun. All rights reserved.</p>
+    </footer>
+    <script src="/gameJS/fallingObjectGame.js"></script>
+    <script src="/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock, Paper, Scissors</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-black flex flex-col items-center min-h-screen p-4 sm:p-6">
+    <!-- Header Section -->
+    <header class="container mx-auto px-4 py-1">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+        <a href="/index.html" class="text-3xl font-bold text-gray-200"
+          >RevoFun</a
+        >
+
+        <nav class="mt-0">
+          <ul class="flex items-center space-x-6 md:space-x-8">
+            <li>
+              <a
+                href="/index.html"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >Home</a
+              >
+            </li>
+            <li class="relative">
+              <button
+                id="games-dropdown-btn"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+              >
+                Games
+              </button>
+              <div
+                id="games-dropdown-menu"
+                class="hidden absolute left-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg z-10"
+              >
+                <a
+                  href="/gameUI/numberGuessGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Number Guess Game</a
+                >
+                <a
+                  href="/gameUI/rockPaperScissor.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Rock Paper Scissor</a
+                >
+                <a
+                  href="/gameUI/memoryCardGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Memory Card Game</a
+                >
+                <a
+                  href="/gameUI/fallingObjectGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Avoid Falling Objects</a
+                >
+                <a
+                  href="/gameUI/clickerGame.html"
+                  class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white rounded-md"
+                  >Clicker Game</a
+                >
+              </div>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white transition-colors duration-300"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Game Container -->
+    <main class="flex-grow flex items-center justify-center w-full">
+      <div
+        class="bg-gray-800 p-8 rounded-xl shadow-lg w-full max-w-xl text-center border-2 border-gray-700 mx-auto"
+      >
+        <!-- Game Title -->
+        <h1
+          class="text-5xl font-extrabold mb-6 text-emerald-400 drop-shadow-lg"
+        >
+          Rock, Paper, Scissors
+        </h1>
+
+        <!-- Score Display -->
+        <div class="flex justify-around items-center text-3xl font-bold mb-8">
+          <div class="flex flex-col items-center">
+            <span>Player</span>
+            <span id="player-score" class="text-yellow-400 mt-2">0</span>
+          </div>
+          <div class="text-5xl text-gray-500 mx-4">VS</div>
+          <div class="flex flex-col items-center">
+            <span>Computer</span>
+            <span id="computer-score" class="text-red-400 mt-2">0</span>
+          </div>
+        </div>
+
+        <!-- Result Message -->
+        <div
+          id="result-message"
+          class="text-3xl font-semibold mb-8 h-10 text-gray-300"
+        >
+          Choose your move!
+        </div>
+
+        <!-- Player & Computer Choice Display -->
+        <div class="flex justify-around items-center mb-8 text-2xl font-medium">
+          <div class="flex flex-col items-center">
+            <span class="text-gray-400">Your choice:</span>
+            <span id="player-choice-display" class="mt-2 text-yellow-300"
+              >-</span
+            >
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="text-gray-400">Computer's choice:</span>
+            <span id="computer-choice-display" class="mt-2 text-red-300"
+              >-</span
+            >
+          </div>
+        </div>
+
+        <!-- Choice Buttons -->
+        <div class="flex justify-center space-x-4">
+          <button
+            id="rock-btn"
+            class="choice-btn bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-full transition-colors duration-200 focus:outline-none focus:ring-4 focus:ring-gray-500 focus:ring-opacity-50 shadow-md"
+          >
+            Rock
+          </button>
+          <button
+            id="paper-btn"
+            class="choice-btn bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-full transition-colors duration-200 focus:outline-none focus:ring-4 focus:ring-gray-500 focus:ring-opacity-50 shadow-md"
+          >
+            Paper
+          </button>
+          <button
+            id="scissors-btn"
+            class="choice-btn bg-gray-600 hover:bg-gray-700 text-white font-bold py-4 px-8 rounded-full transition-colors duration-200 focus:outline-none focus:ring-4 focus:ring-gray-500 focus:ring-opacity-50 shadow-md"
+          >
+            Scissors
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer
+      class="container mx-auto px-4 py-8 md:py-12 text-center text-gray-500"
+    >
+      <p>&copy; 2025 RevoFun. All rights reserved.</p>
+    </footer>
+    <script src="/gameJS/rockPaperScissor.js"></script>
+    <script src="/main.js"></script>
+  </body>
+</html>
